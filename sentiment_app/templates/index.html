@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🐦 Twitter Sentiment Analysis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            resize: none;
+        }
+        button {
+            background: #1da1f2;
+            color: #fff;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        button:hover {
+            background: #0d8ddb;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f9f9f9;
+        }
+        .examples {
+            margin-top: 30px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🐦 Twitter Sentiment Analysis</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="text">Enter text to analyze:</label><br>
+        <textarea name="text" id="text" placeholder="Type your tweet here...">{{ text }}</textarea><br>
+        <button type="submit">Analyze Sentiment</button>
+    </form>
+
+    {% if sentiment %}
+    <div class="result">
+        <h3>{{ emoji }} Sentiment: {{ sentiment }}</h3>
+        <p><strong>Confidence:</strong> {{ confidence }}%</p>
+        <p><strong>Analyzed text:</strong> "{{ text }}"</p>
+        
+        {% if sentiment == "Positive" %}
+            ✅ This text expresses positive emotions or opinions.
+        {% elif sentiment == "Negative" %}
+            ❌ This text expresses negative emotions or opinions.
+        {% else %}
+            ℹ️ This text is neutral — neither positive nor negative.
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="examples">
+        <h4>How to use:</h4>
+        <ul>
+            <li>Type any text in the box above</li>
+            <li>Click "Analyze Sentiment" button</li>
+            <li>See if the text is Positive 😊, Negative 😞, or Neutral 😐</li>
+        </ul>
+        <p><strong>Try these examples:</strong></p>
+        <ul>
+            <li>"I absolutely love this new song!"</li>
+            <li>"This traffic is really annoying me"</li>
+            <li>"The meeting is scheduled for tomorrow"</li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>
